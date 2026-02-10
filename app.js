@@ -1,36 +1,34 @@
 // Modelo de libro.
-class Libro {
+function Libro(titulo, autor, estado) {
   // Datos base.
-  constructor(titulo, autor, estado) {
-    this.titulo = titulo;
-    this.autor = autor;
-    this.estado = estado;
-  }
-
-  // Muestra info en consola.
-  mostrarInfo() {
-    console.log(
-      `El libro "${this.titulo}" de ${this.autor} se encuentra ${this.estado}.`
-    );
-  }
+  this.titulo = titulo;
+  this.autor = autor;
+  this.estado = estado;
 }
 
+// Muestra info en consola.
+Libro.prototype.mostrarInfo = function () {
+  console.log(
+    'El libro "' + this.titulo + '" de ' + this.autor + ' se encuentra ' + this.estado + '.'
+  );
+};
+
 // Lista de libros.
-const inventario = [];
+var inventario = [];
 // Control del bucle.
-let continuar = true;
+var continuar = true;
 
 // Carga interactiva.
 while (continuar) {
   // Pido datos.
-  const titulo = prompt("Ingrese el titulo del libro:");
-  const autor = prompt("Ingrese el autor del libro:");
-  const estado = prompt("Ingrese el estado del libro (Disponible/Prestado):");
+  var titulo = prompt("Ingrese el titulo del libro:");
+  var autor = prompt("Ingrese el autor del libro:");
+  var estado = prompt("Ingrese el estado del libro (Disponible/Prestado):");
 
   // Valido datos.
   if (titulo && autor && estado) {
     // Creo y guardo.
-    const nuevoLibro = new Libro(titulo, autor, estado);
+    var nuevoLibro = new Libro(titulo, autor, estado);
     inventario.push(nuevoLibro);
   } else {
     alert("Datos incompletos. El libro no se agrego.");
@@ -42,7 +40,7 @@ while (continuar) {
 
 // Muestro inventario.
 console.log("--- Inventario de la Biblioteca ---");
-for (const libro of inventario) {
+for (var i = 0; i < inventario.length; i += 1) {
   // Imprimo cada libro.
-  libro.mostrarInfo();
+  inventario[i].mostrarInfo();
 }
